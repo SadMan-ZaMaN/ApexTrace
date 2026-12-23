@@ -424,6 +424,20 @@ changed their difference to the teammate through experience as well as through t
 
 ![Teammate-relative signatures: cosine between seasons per pair of teammates](../results/29_teammate_relative/teammate_relative.png)
 
+
+**The full 2026 season** (`experiments/35_full_season_2026.py`; rules in `docs/decisions.md`, 2026-12-24,
+committed before the 4 sessions after the cutoff were downloaded: São Paulo, Las Vegas, Lusail, Yas Marina). The same
+pipeline was run on all 25 qualifying sessions OpenF1 lists for 2026. Restricted to the 21
+sessions Part C used, it first reproduced the frozen table exactly (the same drivers, answers and distances).
+On the full season, 14 of 19 drivers' signatures were closer to their own 2025 signature (share
+0.74, exact 95 % interval 0.49–0.91; sign test p = 0.032, for orientation only). By the words fixed in
+advance: "with the full season the comparison reaches the bar Part C set; the preregistered answer stays 'not supported', because the test was defined on the cutoff". The change rests on one driver whose answer flipped,
+HAM, the near tie of the frozen test (distance to the teammate minus distance to the own past: −0.005 with 19 weekends, 0.012 with 22; positive means the own past is closer);
+the three secondary sets did not change (12, 13 and 12 of 19), and the teammate-relative
+check gave 6 of 8 pairs (median cosine 0.35). So the full season leans slightly further towards a weakened
+rather than a lost signature, but through one near tie: a hint, not a result.
+
+
 ### 6.8 A check made after the frozen results: per-lap position offsets
 
 Projected position minus integrated distance,

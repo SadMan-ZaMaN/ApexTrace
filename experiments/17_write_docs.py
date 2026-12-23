@@ -310,9 +310,43 @@ def collect_numbers():
     # attempt 1's diagnosis (experiment 25) and attempt 2's removal must count the same marker samples
     assert n["a1"]["either"] == n["h5"]["data"]["removed"], "markers diagnosed and markers removed differ"
     n["x26"] = collect_exploratory_2026(n["h5"])
+    n["full"] = collect_full_season(n["h5"])
     n["audit"] = collect_audit()
     n["x21"] = collect_combined_inputs()
     return n
+
+
+def collect_full_season(h5):
+    """E4 (docs/decisions.md, 2026-12-24): H5 on the full 2026 season, exploratory (experiment 35).
+    None if the experiment hasn't been run. The frozen numbers it is compared with come from h5."""
+    path = RESULTS / "35_full_season_2026" / "summary.json"
+    if not path.exists():
+        return None
+    summary = json.loads(path.read_text(encoding="utf-8"))
+    assert summary["reproduced_frozen_table"], "experiment 35 did not reproduce the frozen table"
+    sets = summary["h5_full_season"]["sets"]
+    primary = sets["all"]
+    frozen = pd.read_csv(RESULTS / "final_2026" / "h5_all.csv").set_index("driver")
+    full = pd.read_csv(RESULTS / "35_full_season_2026" / "h5_all.csv").set_index("driver")
+    changed = summary["answer_changes"]["changed"]
+    margins = [{"driver": d,
+                "before": f(frozen.at[d, "distance_teammate"] - frozen.at[d, "distance_own"], 3),
+                "after": f(full.at[d, "distance_teammate"] - full.at[d, "distance_own"], 3),
+                "weekends_before": int(frozen.at[d, "weekends_target"]),
+                "weekends_after": int(full.at[d, "weekends_target"])} for d in changed]
+    relative = summary["teammate_relative"]
+    return {"listed": summary["sessions_listed"], "part_c": summary["sessions_in_part_c"],
+            "after": ", ".join(s["location"] for s in summary["sessions_after_cutoff"]),
+            "after_n": len(summary["sessions_after_cutoff"]),
+            "own": primary["own_closer"], "n": primary["drivers"], "share": f(primary["share"], 2),
+            "low": f(primary["ci95_low"], 2), "high": f(primary["ci95_high"], 2), "p": p_text(primary["sign_test_p"]),
+            "control": sets["control points"]["own_closer"], "energy": sets["energy-sensitive"]["own_closer"],
+            "no_throttle": sets["no throttle"]["own_closer"], "words": summary["words"],
+            "changed": margins, "unchanged_secondary": all(
+                sets[name]["own_closer"] == h5[key]["own"] for name, key in
+                (("control points", "control"), ("energy-sensitive", "energy"), ("no throttle", "no_throttle"))),
+            "rel_positive": relative["cosine_positive"], "rel_pairs": relative["pairs"],
+            "rel_median": f(relative["median_cosine"], 2)}
 
 
 def collect_combined_inputs():

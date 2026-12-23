@@ -1,0 +1,20 @@
+driver,team_reference,team_target,weekends_target,included,reason,teammate,shared_weekends,laps_own_all,laps_teammate_all,laps_each_used,distance_own,distance_teammate,own_closer
+ALB,Williams,Williams,22,True,,SAI,22,104,111,89,2.5151,2.1478,False
+ALO,Aston Martin,Aston Martin,22,True,,STR,21,103,70,67,2.8890,2.2519,False
+ANT,Mercedes,Mercedes,22,True,,RUS,21,99,114,93,1.5456,1.1024,False
+BEA,Haas F1 Team,Haas F1 Team,21,True,,OCO,21,88,79,61,1.4817,1.3647,False
+BOR,Kick Sauber,Audi,22,True,,HUL,21,81,76,58,1.4988,1.2404,False
+COL,Alpine,Alpine,21,True,,GAS,16,43,67,38,0.9732,1.3268,True
+GAS,Alpine,Alpine,22,True,,COL,16,67,43,38,1.2051,1.2686,True
+HAD,Racing Bulls,Red Bull Racing,18,True,,LAW,19,92,77,70,1.4082,1.5215,True
+HAM,Ferrari,Ferrari,22,True,,LEC,22,115,128,108,1.5529,1.3646,False
+HUL,Kick Sauber,Audi,22,True,,BOR,21,76,81,58,0.9891,1.6995,True
+LAW,Racing Bulls,Racing Bulls,22,True,,HAD,19,77,92,70,1.2830,1.5656,True
+LEC,Ferrari,Ferrari,22,True,,HAM,22,128,115,108,1.2305,1.5027,True
+NOR,McLaren,McLaren,22,True,,PIA,22,126,125,116,0.5824,0.7410,True
+OCO,Haas F1 Team,Haas F1 Team,18,True,,BEA,21,79,88,61,1.2772,1.3397,True
+PIA,McLaren,McLaren,22,True,,NOR,22,125,126,116,0.7176,0.7093,False
+RUS,Mercedes,Mercedes,22,True,,ANT,21,114,99,93,1.0744,1.5477,True
+SAI,Williams,Williams,21,True,,ALB,22,111,104,89,1.4507,1.6224,True
+STR,Aston Martin,Aston Martin,20,True,,ALO,21,70,103,67,3.0922,3.7897,True
+VER,Red Bull Racing,Red Bull Racing,21,True,,TSU,19,103,77,76,1.1258,1.5084,True

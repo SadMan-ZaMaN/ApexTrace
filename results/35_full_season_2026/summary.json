@@ -1,0 +1,162 @@
+{
+  "note": "EXPLORATORY (docs/decisions.md 2026-12-24, E4); cannot change the frozen 2026 verdict",
+  "sessions_listed": 25,
+  "sessions_in_part_c": 21,
+  "sessions_after_cutoff": [
+    {
+      "session_key": "11408",
+      "location": "S\u00e3o Paulo"
+    },
+    {
+      "session_key": "11416",
+      "location": "Las Vegas"
+    },
+    {
+      "session_key": "11424",
+      "location": "Lusail"
+    },
+    {
+      "session_key": "11432",
+      "location": "Yas Marina"
+    }
+  ],
+  "reproduced_frozen_table": true,
+  "h5_full_season": {
+    "features": 30,
+    "sets": {
+      "all": {
+        "columns": 30,
+        "drivers": 19,
+        "own_closer": 14,
+        "test_possible": true,
+        "share": 0.7368421052631579,
+        "ci95_low": 0.48797065465412726,
+        "ci95_high": 0.9085342150923335,
+        "sign_test_p": 0.0317840576171875
+      },
+      "control points": {
+        "columns": 12,
+        "drivers": 19,
+        "own_closer": 12,
+        "test_possible": true,
+        "share": 0.631578947368421,
+        "ci95_low": 0.38357792331440527,
+        "ci95_high": 0.8371141278449004,
+        "sign_test_p": 0.1796417236328125
+      },
+      "energy-sensitive": {
+        "columns": 12,
+        "drivers": 19,
+        "own_closer": 13,
+        "test_possible": true,
+        "share": 0.6842105263157895,
+        "ci95_low": 0.4344984311538491,
+        "ci95_high": 0.8742393641270167,
+        "sign_test_p": 0.08353424072265625
+      },
+      "no throttle": {
+        "columns": 24,
+        "drivers": 19,
+        "own_closer": 12,
+        "test_possible": true,
+        "share": 0.631578947368421,
+        "ci95_low": 0.38357792331440527,
+        "ci95_high": 0.8371141278449004,
+        "sign_test_p": 0.1796417236328125
+      }
+    },
+    "verdict": "supported",
+    "supported": true
+  },
+  "h4_full_season": {
+    "changers": {
+      "drivers": 1,
+      "own_closer": 0,
+      "test_possible": false,
+      "share": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.975,
+      "sign_test_p": 1.0
+    },
+    "stayers": {
+      "drivers": 18,
+      "own_closer": 5,
+      "test_possible": true,
+      "share": 0.2777777777777778,
+      "ci95_low": 0.0969492125255593,
+      "ci95_high": 0.5348019655830561,
+      "sign_test_p": 0.98455810546875
+    },
+    "changer_names": [
+      "HAD"
+    ],
+    "leave_pair_out": true,
+    "note": "secondary (docs/h5_design.md section 5): reported, not a decision",
+    "fisher_exact_two_sided_p": 1.0
+  },
+  "corner_types": {
+    "2025": {
+      "slow": {
+        "corners": 73,
+        "per_session": 3.1739130434782608
+      },
+      "medium": {
+        "corners": 63,
+        "per_session": 2.739130434782609
+      },
+      "fast": {
+        "corners": 20,
+        "per_session": 0.8695652173913043
+      }
+    },
+    "2026": {
+      "slow": {
+        "corners": 88,
+        "per_session": 3.8260869565217392
+      },
+      "medium": {
+        "corners": 55,
+        "per_session": 2.391304347826087
+      },
+      "fast": {
+        "corners": 13,
+        "per_session": 0.5652173913043478
+      }
+    }
+  },
+  "words": "with the full season the comparison reaches the bar Part C set; the preregistered answer stays 'not supported', because the test was defined on the cutoff",
+  "direction": {
+    "vs_frozen_0.68": "higher",
+    "vs_2023 -> 2024": "lower",
+    "vs_2024 -> 2025": "lower"
+  },
+  "answer_changes": {
+    "changed": [
+      "HAM"
+    ],
+    "only_full_season": [],
+    "only_frozen": []
+  },
+  "after_cutoff_descriptive": {
+    "sessions": 4,
+    "kept_laps": 399,
+    "usable_corner_passes": 1588
+  },
+  "teammate_relative": {
+    "pairs": 8,
+    "cosine_positive": 6,
+    "median_cosine": 0.348,
+    "sign_test_p_orientation_only": 0.1445
+  },
+  "cleaning": {
+    "usable_rows": 9084,
+    "dropped_not_dry": 380,
+    "dropped_min_speed_below_40": 2,
+    "set_missing_brake_onset_m": 14,
+    "set_missing_mean_decel_ms2": 151,
+    "set_missing_apex_m": 110,
+    "set_missing_throttle_pickup_m": 84,
+    "clean_rows": 8702
+  },
+  "laps": 2041
+}

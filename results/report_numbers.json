@@ -749,6 +749,35 @@
    "first_season_2025": "ANT, BEA, BOR"
   }
  },
+ "full": {
+  "listed": 25,
+  "part_c": 21,
+  "after": "São Paulo, Las Vegas, Lusail, Yas Marina",
+  "after_n": 4,
+  "own": 14,
+  "n": 19,
+  "share": "0.74",
+  "low": "0.49",
+  "high": "0.91",
+  "p": "p = 0.032",
+  "control": 12,
+  "energy": 13,
+  "no_throttle": 12,
+  "words": "with the full season the comparison reaches the bar Part C set; the preregistered answer stays 'not supported', because the test was defined on the cutoff",
+  "changed": [
+   {
+    "driver": "HAM",
+    "before": "−0.005",
+    "after": "0.012",
+    "weekends_before": 19,
+    "weekends_after": 22
+   }
+  ],
+  "unchanged_secondary": true,
+  "rel_positive": 6,
+  "rel_pairs": 8,
+  "rel_median": "0.35"
+ },
  "audit": {
   "date": "2026-11-19",
   "experiments": 27,

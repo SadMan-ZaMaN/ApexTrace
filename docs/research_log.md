@@ -1863,3 +1863,39 @@ commit it before any held-out data):**
   fetch.
 - GitHub's Actions API shows the run for `5a38e39` completed with success.
 - Every path named above exists.
+
+## 2026-12-24 — E4: H5 on the full 2026 season (exploratory)
+
+**Why:** the 2026 season has ended. The frozen test (Part C) used the sessions up to the 2026-11-06
+cutoff; more weekends per driver make each 2026 signature less noisy. The rules (data, code, what is
+reported, the words for each outcome) were written in `docs/decisions.md` and committed (`8ee030e`)
+before anything new was downloaded; the script was committed (`fbda4df`) before it ran.
+
+**What was done:** `experiments/35_full_season_2026.py` reuses the functions of
+`experiments/23_final_2026.py` (download, checks, build, analysis) without its guards, writes only to
+`results/35_full_season_2026/`, and runs only with the 2026 switch set for that run.
+- 25 sessions listed; the 21 of Part C came from the cache, 4 were new (São Paulo, Las Vegas, Lusail,
+  Yas Marina). The feed, team-name and tyre checks passed.
+- **Check first: passed.** Restricted to the Part C sessions, the rebuilt data gave exactly the frozen
+  table (13 of 19; the same drivers, answers and distances within 0.0001).
+
+**Result (exploratory):** 14 of 19 drivers closer to their own 2025 signature (share 0.74, exact 95 %
+interval 0.49–0.91, sign test p = 0.032, for orientation only). By the words fixed in advance: with the
+full season the comparison reaches the bar Part C set; the preregistered answer stays "not supported".
+- One answer changed: Hamilton, the near tie of the frozen test (teammate closer by 0.005 with 19
+  weekends; own past closer by 0.012 with 22).
+- The secondary sets stayed at 12, 13 and 12 of 19; the teammate-relative check stayed at 6 of 8 pairs.
+- Share 0.74 against 0.68 frozen ("higher") and 0.80 / 0.88 without a rule change ("lower").
+- Reading: slightly further towards "weakened, not lost", but through one near tie: a hint, not a result.
+
+**Also:** `docs/report.md`, section 6.7, has a generated paragraph (`collect_full_season` in `17_write_docs.py`); the
+audit lists script 35 as not re-run (it opens the 2026 lock and downloads).
+
+**Verified:**
+- The reproduction check ran before any full-season number was computed, and passed.
+- The new helper functions are tested (`tests/test_full_season_2026.py`); the tests fail when distances
+  aren't compared, when the words drift from E4, and when the "about the same" margin changes.
+- `results/final_2026/` is unchanged (`git status` shows no change there); the raw samples Parquet stays
+  local (ignored by git).
+- The report paragraph's numbers come from `results/35_full_season_2026/` through the generator;
+  `docs/preregistration.md` is byte-identical (SHA-256 `bc8c2182…`); all tests pass.
