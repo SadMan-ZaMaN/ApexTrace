@@ -696,3 +696,43 @@ exact tick comparison in its own preregistration.
 Also: `events.brake_release_index` was removed (never called; `braking_event` superseded it).
 The unused `numpy` import in `h5_protocol.py` is left in place on purpose: that file is the code
 of the frozen 2026 test, and it stays as it was when the test ran.
+
+## 2026-12-24 — E4: H5 on the full 2026 season (exploratory; rules fixed before any new download)
+EXPLORATORY, not preregistered. Written and committed before any 2026 session after the Part C cutoff
+was downloaded. It can't change the frozen 2026 verdict (Part C: 13 of 19, not supported).
+
+**Why:** Part C used the qualifying sessions that ended before 2026-11-06 (21 listed, 19 with data, the
+last being Mexico City). The season has now ended. More weekends per driver make each 2026 signature
+less noisy, so the full season shows whether the "weakened, not lost" hint gets stronger or weaker.
+
+**Data and code (the same as the frozen test, so only the number of sessions changes):**
+- every 2026 main qualifying session that OpenF1 lists; sessions already in the cache are not
+  downloaded again;
+- a new experiment script, number 35 (`35_full_season_2026.py`), writing only to its own results folder.
+  `experiments/23_final_2026.py` and `results/final_2026/` are not touched. The 2026 lock is opened only
+  by this script's own run (the `FINAL_TEST_2026` switch), and stays in the code;
+- the same build (`session_build.build_session`, with Addendum 1's rule on), the same cleaning, the
+  same comparison (`h5_protocol.h5_results`: 2025 reference from the frozen 2025 data, the three
+  fairness rules, at least 5 weekends in each season), and the same feed check (it must pass, or the
+  script stops and nothing is reported).
+
+**Check first:** restricted to the sessions Part C used, the script must reproduce the frozen table
+exactly (13 of 19, the same drivers and answers). If not, it stops: something in the code or data changed.
+
+**Reported, whatever it shows:**
+- for the four feature sets of Part C (all 30, control points, energy-sensitive, no throttle): drivers
+  compared, how many were closer to their own past, the share with its exact 95 % interval, and the
+  sign-test p for orientation only;
+- the per-driver table, and which drivers' answers changed from the frozen test;
+- the sessions after the cutoff on their own, descriptively only (too few weekends for a test);
+- the teammate-relative check of E2 (cosine between seasons per pair) on the full season.
+
+**Words fixed now** (for the primary set, all 30 features):
+- if the sign test gives p < 0.05: "with the full season the comparison reaches the bar Part C set;
+  the preregistered answer stays 'not supported', because the test was defined on the cutoff";
+- if p >= 0.05: "the full season doesn't change the picture";
+- either way, the share is compared with the frozen 0.68 and the development rates (0.80, 0.88), as a
+  direction only ("higher", "lower" or "about the same", within 0.05).
+
+**Not done:** no change to Part C, the report's verdict or any frozen file; no new feature sets or
+settings chosen after seeing the data.
